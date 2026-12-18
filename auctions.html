@@ -4,15 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Origin AgriTrade | Auctions</title>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <header>
-    <p>Origin AgriTrade Global</p>
-    <p>Live export auction for Ethiopian coffee, pulses, beans, and seeds</p>
-    <nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span><span><strong>Origin AgriTrade</strong><small>ETHIOPIAN COMMODITIES</small></span></a>
+      <p class="header-note">Trusted origin. Trade with clarity.</p>
+      <a class="header-cta" href="auctions.html">Explore auctions <span aria-hidden="true">→</span></a>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="auctions.html">Auctions</a></li>
+        <li><a href="auctions.html" aria-current="page">Auctions</a></li>
         <li><a href="hero.html">Featured lot</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="blog.html">Blog</a></li>
@@ -22,15 +26,15 @@
   </header>
 
   <main>
-    <h1>Current auction lots</h1>
+    <h1>Auction catalogue</h1>
     <p>
       Bids are in US dollars per metric ton, FOB Djibouti, unless a lot note says otherwise.
       Choose a lot in the form at the bottom of this page and attach your buyer document.
-      The <a href="hero.html">featured lot</a> is LOT-101.
+      The <a href="hero.html">featured lot</a> is LOT-101. Prices and close dates shown here are sample listings, not live market data; contact the trading desk for today's availability.
     </p>
 
     <section>
-      <h2>Coffee lots</h2>
+      <h2 id="coffee-lots">Coffee lots</h2>
       <figure>
         <img
           src="images/coffee-cherries.jpg"
@@ -41,7 +45,7 @@
         <figcaption>Coffee lots are washed or natural Arabica from named Ethiopian regions.</figcaption>
       </figure>
       <table border="1">
-        <caption>Open coffee auctions</caption>
+        <caption>Sample coffee auction lots</caption>
         <thead>
           <tr>
             <th scope="col">Lot</th>
@@ -142,7 +146,7 @@
         <figcaption>Sesame measured as an oilseed lot.</figcaption>
       </figure>
       <table border="1">
-        <caption>Open pulse, bean, and seed auctions</caption>
+        <caption>Sample pulse, bean, and seed lots</caption>
         <thead>
           <tr>
             <th scope="col">Lot</th>
@@ -156,7 +160,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>LOT-102</td>
+            <td id="pulse-lots">LOT-102</td>
             <td>Kabuli chickpea</td>
             <td>9 mm, moisture under 12%</td>
             <td>24.0 MT</td>
@@ -174,7 +178,7 @@
             <td>23 November 2026</td>
           </tr>
           <tr>
-            <td>LOT-118</td>
+            <td id="bean-lots">LOT-118</td>
             <td>White pea bean</td>
             <td>Haricot, export grade</td>
             <td>24.0 MT</td>
@@ -192,7 +196,7 @@
             <td>24 November 2026</td>
           </tr>
           <tr>
-            <td>LOT-130</td>
+            <td id="seed-lots">LOT-130</td>
             <td>Humera sesame</td>
             <td>Whitish oilseed, export</td>
             <td>19.0 MT</td>

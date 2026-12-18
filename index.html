@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Origin AgriTrade | Home</title>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <header>
-    <p>Origin AgriTrade Global</p>
-    <p>Live export auction for Ethiopian coffee, pulses, beans, and seeds</p>
-    <nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span><span><strong>Origin AgriTrade</strong><small>ETHIOPIAN COMMODITIES</small></span></a>
+      <p class="header-note">Trusted origin. Trade with clarity.</p>
+      <a class="header-cta" href="auctions.html">Explore auctions <span aria-hidden="true">→</span></a>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="auctions.html">Auctions</a></li>
         <li><a href="hero.html">Featured lot</a></li>
         <li><a href="about.html">About</a></li>
@@ -26,8 +30,8 @@
     <p>
       Origin AgriTrade lists export lots of Arabica coffee, pulses, beans, and oilseeds
       from Ethiopian growing regions. Each lot shows origin, grade, quantity, and the
-      current bid in US dollars per metric ton. Prices below are the open sample floor
-      for this trading week.
+      bid in US dollars per metric ton. Prices below are illustrative sample bids;
+      contact the trading desk for current lot availability.
     </p>
 
     <figure>
@@ -40,10 +44,10 @@
     </figure>
 
     <section>
-      <h2>Open lots this week</h2>
+      <h2>Featured sample lots</h2>
       <p>Full specifications and the bid form are on the <a href="auctions.html">auctions page</a>.</p>
       <table border="1">
-        <caption>Sample export lots open for bidding</caption>
+        <caption>Illustrative export lot prices</caption>
         <thead>
           <tr>
             <th scope="col">Lot</th>
@@ -87,15 +91,48 @@
       <p><a href="hero.html">Read the featured lot, LOT-101</a>.</p>
     </section>
 
-    <section>
-      <h2>Commodities on this floor</h2>
-      <ul>
-        <li>Coffee: 100% Coffea arabica, sold by region and process</li>
-        <li>Pulses: faba bean, chickpea, lentil, field pea, and grass pea</li>
-        <li>Beans: haricot and common beans, including white pea, kidney, pinto, and black beans</li>
-        <li>Seeds: sesame, noug, linseed, groundnut, safflower, fenugreek, and black cumin</li>
-      </ul>
-      <p>Region notes and cup profiles are in the <a href="blog.html">blog</a>. Grading rules are on the <a href="about.html">about page</a>.</p>
+    <section class="commodity-section">
+      <h2>Browse commodities</h2>
+      <p>Swipe or scroll to explore the catalogue. Each card opens its lots on the auction floor.</p>
+      <div class="commodity-carousel" role="list" aria-label="Commodity categories" tabindex="0">
+        <a class="commodity-card" href="auctions.html#coffee-lots" role="listitem">
+          <span class="commodity-card-image"><img src="images/coffee-cherries.jpg" alt="Coffee cherries and Arabica beans" loading="lazy"></span>
+          <span class="commodity-card-content">
+            <span class="commodity-eyebrow">Ethiopian Arabica</span>
+            <strong>Coffee</strong>
+            <span class="commodity-description">Washed and natural lots by origin.</span>
+            <span class="commodity-action">Explore coffee lots <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="commodity-card" href="auctions.html#pulse-lots" role="listitem">
+          <span class="commodity-card-image"><img src="images/pulses-bowls.jpg" alt="Bowls of lentils, chickpeas, peas, and beans" loading="lazy"></span>
+          <span class="commodity-card-content">
+            <span class="commodity-eyebrow">Highland harvest</span>
+            <strong>Pulses</strong>
+            <span class="commodity-description">Chickpeas, lentils, faba beans, and more.</span>
+            <span class="commodity-action">Explore pulse lots <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="commodity-card" href="auctions.html#bean-lots" role="listitem">
+          <span class="commodity-card-image"><img src="images/pulse-types.jpg" alt="Illustrated varieties of dry pulses and beans" loading="lazy"></span>
+          <span class="commodity-card-content">
+            <span class="commodity-eyebrow">Export grade</span>
+            <strong>Beans</strong>
+            <span class="commodity-description">Haricot, white pea, kidney, and other beans.</span>
+            <span class="commodity-action">Explore bean lots <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="commodity-card" href="auctions.html#seed-lots" role="listitem">
+          <span class="commodity-card-image"><img src="images/sesame-seeds.jpg" alt="Close view of sesame seeds" loading="lazy"></span>
+          <span class="commodity-card-content">
+            <span class="commodity-eyebrow">Oilseeds &amp; spices</span>
+            <strong>Seeds</strong>
+            <span class="commodity-description">Humera sesame, noug, linseed, and more.</span>
+            <span class="commodity-action">Explore seed lots <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
+      <p class="commodity-note">Read regional notes on the <a href="blog.html">blog</a> and learn about our grading on the <a href="about.html">about page</a>.</p>
     </section>
 
     <section>
