@@ -314,5 +314,149 @@
       <a href="contact.html">Contact</a>
     </p>
   </footer>
+  <script>
+    (function () {
+      const form = document.getElementById("auction-bid-form");
+      const csvInput = document.getElementById("bid-csv");
+      const status = document.getElementById("bid-status");
+      const emailAddress = "bids@originagritrade.et";
+      const knownLots = new Set(Array.from(document.querySelectorAll("#lot option"))
+        .map(function (option) { return option.value; }).filter(Boolean));
+      const requiredColumns = ["lot", "buyer_name", "company", "email", "bid_usd_per_mt"];
+
+      function parseCsv(text) {
+        const rows = [];
+        let row = [];
+        let field = "";
+        let quoted = false;
+        for (let i = 0; i < text.length; i += 1) {
+          const character = text[i];
+          if (quoted) {
+            if (character === '"' && text[i + 1] === '"') {
+              field += '"';
+              i += 1;
+            } else if (character === '"') {
+              quoted = false;
+            } else {
+              field += character;
+            }
+          } else if (character === '"' && field.length === 0) {
+            quoted = true;
+          } else if (character === '"') {
+            throw new Error("The CSV has a quote in an unquoted field.");
+          } else if (character === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (character === "\n" || character === "\r") {
+            if (character === "\r" && text[i + 1] === "\n") i += 1;
+            row.push(field.trim());
+            if (row.some(Boolean)) rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += character;
+          }
+        }
+        if (quoted) throw new Error("The CSV has an unclosed quoted field.");
+        row.push(field.trim());
+        if (row.some(Boolean)) rows.push(row);
+        return rows;
+      }
+
+      function validateCsv(text) {
+        const rows = parseCsv(text.replace(/^\uFEFF/, ""));
+        if (rows.length < 2) throw new Error("The CSV needs a header row and at least one bid.");
+        const headers = rows[0].map(function (header) { return header.toLowerCase(); });
+        const positions = {};
+        requiredColumns.forEach(function (column) {
+          positions[column] = headers.indexOf(column);
+          if (positions[column] === -1) throw new Error("Missing required CSV column: " + column);
+        });
+        const bids = rows.slice(1);
+        if (bids.length > 30) throw new Error("A CSV can contain no more than 30 bids.");
+        return bids.map(function (values, index) {
+          const bid = {};
+          requiredColumns.forEach(function (column) {
+            bid[column] = (values[positions[column]] || "").trim();
+          });
+          const line = index + 2;
+          if (!knownLots.has(bid.lot)) throw new Error("CSV row " + line + " has an unknown lot number.");
+          if (!bid.buyer_name || !bid.company) throw new Error("CSV row " + line + " needs a buyer name and company.");
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bid.email)) throw new Error("CSV row " + line + " has an invalid email address.");
+          if (!Number.isFinite(Number(bid.bid_usd_per_mt)) || Number(bid.bid_usd_per_mt) <= 0) {
+            throw new Error("CSV row " + line + " needs a positive bid amount.");
+          }
+          return bid;
+        });
+      }
+
+      function openEmail(subject, body) {
+        const link = "mailto:" + emailAddress + "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body);
+        if (link.length > 18000) throw new Error("The prepared email is too large. Please submit fewer bids.");
+        window.location.href = link;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        status.textContent = "";
+        try {
+          if (csvInput.files.length) {
+            const file = csvInput.files[0];
+            if (file.size > 100000) throw new Error("The CSV file must be smaller than 100 KB.");
+            const reader = new FileReader();
+            reader.onload = function () {
+              try {
+                const bids = validateCsv(String(reader.result || ""));
+                const lines = bids.map(function (bid) {
+                  return [bid.lot, bid.buyer_name, bid.company, bid.email, bid.bid_usd_per_mt].join(" | ");
+                });
+                openEmail("Auction bids - CSV submission", "Please review these bids:\n\n" + lines.join("\n"));
+                status.textContent = "Your CSV is valid. Your email app should open with the bid details addressed to " + emailAddress + ". Review and send it there.";
+              } catch (error) {
+                status.textContent = error.message;
+              }
+            };
+            reader.onerror = function () {
+              status.textContent = "The CSV could not be read. Please choose another file.";
+            };
+            reader.readAsText(file);
+            return;
+          }
+
+          if (!form.reportValidity()) return;
+          const data = new FormData(form);
+          const body = [
+            "Lot: " + data.get("lot"),
+            "Buyer: " + data.get("buyer-name"),
+            "Company: " + data.get("buyer-company"),
+            "Email: " + data.get("buyer-email"),
+            "Bid (USD per metric ton): " + data.get("bid-amount"),
+            "Note: " + (data.get("bid-note") || "None")
+          ].join("\n");
+          openEmail("Auction bid - " + data.get("lot"), body);
+          status.textContent = "Your email app should open with the bid addressed to " + emailAddress + ". Review and send it there.";
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      });
+
+      csvInput.addEventListener("change", function () {
+        const hasCsv = csvInput.files.length > 0;
+        ["lot", "buyer-name", "buyer-company", "buyer-email", "bid-amount"].forEach(function (id) {
+          document.getElementById(id).required = !hasCsv;
+        });
+      });
+
+      form.addEventListener("reset", function () {
+        window.setTimeout(function () {
+          ["lot", "buyer-name", "buyer-company", "buyer-email", "bid-amount"].forEach(function (id) {
+            document.getElementById(id).required = true;
+          });
+          status.textContent = "";
+        }, 0);
+      });
+    }());
+  </script>
 </body>
 </html>
