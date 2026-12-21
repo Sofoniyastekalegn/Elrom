@@ -237,13 +237,19 @@
     <section>
       <h2>Place a bid</h2>
       <p>
-        Fields marked required must be filled in. Use the file field for a trade licence,
-        warehouse release, or company profile. Submitting opens your email program addressed
-        to the trading desk so you can confirm the bid before it is sent.
+        Submit one bid in the form or upload a CSV for multiple bids. Submitting prepares an
+        email to the trading desk for you to review and send. This static site does not record
+        bids, process payments, or update prices in real time.
       </p>
-      <form action="mailto:bids@originagritrade.et" method="post" enctype="multipart/form-data">
+      <form id="auction-bid-form">
         <fieldset>
           <legend>Bid details</legend>
+          <div class="csv-upload">
+            <label for="bid-csv">Submit bids from a CSV file (optional)</label>
+            <input type="file" id="bid-csv" name="bid-csv" accept=".csv,text/csv" aria-describedby="csv-help">
+            <p id="csv-help">Use the template to submit up to 30 bids. Required columns: <code>lot,buyer_name,company,email,bid_usd_per_mt</code>. Your browser will prepare an email with the validated bid details; this page does not send or store bids.</p>
+            <a class="template-link" href="data:text/csv;charset=utf-8,lot%2Cbuyer_name%2Ccompany%2Cemail%2Cbid_usd_per_mt%0ALOT-101%2CJane%20Buyer%2CExample%20Trading%20Ltd%2Cjane%40example.com%2C4900" download="origin-agritrade-bid-template.csv">Download CSV template</a>
+          </div>
           <p>
             <label for="lot">Lot number</label><br>
             <select id="lot" name="lot" required>
@@ -267,6 +273,10 @@
             <input type="text" id="buyer-name" name="buyer-name" required>
           </p>
           <p>
+            <label for="buyer-company">Company</label><br>
+            <input type="text" id="buyer-company" name="buyer-company" required>
+          </p>
+          <p>
             <label for="buyer-email">Email</label><br>
             <input type="email" id="buyer-email" name="buyer-email" required>
           </p>
@@ -275,19 +285,16 @@
             <input type="number" id="bid-amount" name="bid-amount" min="1" step="1" required>
           </p>
           <p>
-            <label for="bid-file">Trade licence or company profile</label><br>
-            <input type="file" id="bid-file" name="bid-file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-          </p>
-          <p>
             <label for="bid-note">Note to the desk</label><br>
             <textarea id="bid-note" name="bid-note" rows="4" cols="48"></textarea>
           </p>
           <p>
-            <button type="submit">Send bid</button>
+            <button type="submit" formnovalidate>Prepare bid email</button>
             <button type="reset">Clear form</button>
           </p>
         </fieldset>
       </form>
+      <p id="bid-status" class="bid-status" role="status" aria-live="polite"></p>
       <p>Questions before you bid: <a href="mailto:bids@originagritrade.et">bids@originagritrade.et</a> or the <a href="contact.html">contact form</a>.</p>
     </section>
   </main>
